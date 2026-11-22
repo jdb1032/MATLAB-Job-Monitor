@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MATLAB Job Monitor</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <h1>MATLAB Job Monitor</h1>
+        <p class="subtitle">Local workstation</p>
+      </div>
+      <p id="connection" class="connection" role="status">Connecting…</p>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div id="jobs" class="jobs"></div>
+  </main>
+
+  <template id="job-template">
+    <article class="job">
+      <header class="job-header">
+        <h2 data-field="name"></h2>
+        <span class="badge" data-field="state"></span>
+      </header>
+      <section class="stage">
+        <p class="label">Current stage</p>
+        <p class="stage-name" data-field="stage"></p>
+        <div class="progress-row">
+          <progress data-field="bar" aria-label="Job progress" max="100"></progress>
+          <span data-field="progress"></span>
+        </div>
+      </section>
+      <dl class="metrics">
+        <div><dt>Started</dt><dd data-field="started"></dd></div>
+        <div><dt data-field="elapsed-label">Elapsed</dt><dd data-field="elapsed"></dd></div>
+        <div><dt>Last report</dt><dd data-field="updated"></dd></div>
+        <div data-field="end-row"><dt data-field="end-label"></dt><dd data-field="end"></dd></div>
+        <div class="output"><dt>Output folder</dt><dd data-field="output"></dd></div>
+      </dl>
+      <p class="job-error" data-field="error" hidden></p>
+      <section class="logs">
+        <h3>Latest logs</h3>
+        <ul data-field="logs"></ul>
+      </section>
+    </article>
+  </template>
+</body>
+</html>

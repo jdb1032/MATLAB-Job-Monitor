@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #edf4fb;
+  background: #101722;
+  font-synthesis: none;
+}
+
+body { margin: 0; }
+main { max-width: 76rem; margin: 0 auto; padding: 2.75rem 1.25rem; }
+.masthead, .job-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+}
+.masthead {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #33445a;
+  flex-wrap: wrap;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.13; letter-spacing: -0.025em; }
+.subtitle, .connection { color: #afbed0; font-size: 0.9rem; }
+.subtitle { margin-top: 0.4rem; }
+.connection { padding: 0.45rem 0; }
+.connection[data-online="true"] { color: #93e8c9; }
+.connection[data-online="false"], .notice { color: #ffce8b; }
+.notice { margin-bottom: 1rem; }
+
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1rem; align-items: start; }
+.job, .empty { min-width: 0; border: 1px solid #33445a; border-radius: 1rem; background: #182331; }
+.job { overflow: hidden; }
+.empty { padding: 1.5rem; }
+.empty p { color: #afbed0; margin-top: 0.4rem; }
+.job-header { padding: 1.2rem 1.2rem 0; align-items: center; }
+h2 { font-size: 1.3rem; overflow-wrap: anywhere; }
+.badge {
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.badge[data-state="Running"] { color: #a7d6ff; background: #233c5c; }
+.badge[data-state="Completed"] { color: #a3ebc7; background: #204235; }
+.badge[data-state="Failed"] { color: #ffd0ca; background: #532e37; }
+
+.stage { padding: 1.1rem 1.2rem; }
+.label, dt, .progress-row { color: #afbed0; font-size: 0.875rem; }
+.stage-name { margin-top: 0.2rem; font-size: 1.18rem; font-weight: 600; overflow-wrap: anywhere; }
+.progress-row { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.6rem; }
+progress { flex: 1; height: 0.7rem; min-width: 0; accent-color: #69c5ff; }
+.progress-row span, .metrics dd, .logs time { font-variant-numeric: tabular-nums; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-block: 1px solid #33445a;
+}
+.metrics .output { grid-column: 1 / -1; }
+dd { margin: 0.15rem 0 0; overflow-wrap: anywhere; }
+.output dd, .logs time { font-family: Consolas, "SFMono-Regular", monospace; font-size: 0.875rem; }
+.job-error { padding: 0.8rem 1.2rem; color: #ffd0ca; background: #3b2833; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.logs { padding: 1rem 1.2rem 1.2rem; }
+.logs h3 { margin-bottom: 0.6rem; font-size: 1rem; }
+.logs ul { list-style: none; padding: 0; margin: 0; max-height: 13rem; overflow: auto; }
+.logs li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.4rem 0; line-height: 1.45; }
+.logs li + li { border-top: 1px solid #2c3d51; }
+.logs time { color: #afbed0; white-space: nowrap; }
+.logs span { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+@media (max-width: 34rem) {
+  main { padding: 1.4rem 0.9rem; }
+  .masthead { margin-bottom: 1rem; }
+  .connection { padding: 0; }
+  .logs li { gap: 0.45rem; flex-wrap: wrap; }
+}
